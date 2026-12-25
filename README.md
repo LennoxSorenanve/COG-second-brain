@@ -416,3 +416,19 @@ Built with [Claude Code](https://claude.ai/code), [Cursor](https://cursor.com/),
 ---
 
 **TL;DR:** Clone, run onboarding, braindump daily. COG evolves with you. It is just `.md` files and any AI agent, plus a short weekly upkeep pass (`BRAIN-MAINTENANCE.md`).
+
+
+## API Design Principles
+
+These principles guide every COG-second-brain API change.
+
+1. **RESTful URLs** — nouns for resources, HTTP verbs for actions
+2. **JSON by default** — no XML; use problem+json for errors
+3. **Filter, sort, paginate** — every list endpoint supports `?filter=`, `?sort=`, `?limit=`
+4. **Stateless** — no server-side sessions; tokens only
+5. **Idempotent writes** — `PUT` / `DELETE` safe to retry; `POST` uses `Idempotency-Key`
+6. **Version in path** — `/api/v1/items`, `/api/v2/items` (no query-param versioning)
+7. **Rate limit everything** — public endpoints get capped; retry with backoff
+8. **Deprecate gracefully** — add `Sunset` header, support at least one minor release
+
+Violation? Open a PR review comment.
