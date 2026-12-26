@@ -432,3 +432,10 @@ These principles guide every COG-second-brain API change.
 8. **Deprecate gracefully** — add `Sunset` header, support at least one minor release
 
 Violation? Open a PR review comment.
+
+
+## 📄 License
+![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+[MIT](https://opensource.org/licenses/MIT)
+MIT © https://github.com/LennoxSorenanve
+> If useful, please ⭐ Star.
